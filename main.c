@@ -4,5 +4,6 @@
 
 int main()
 {
-
+    Node AdjList[20];
+    AdjacencyMatrix AdjMatrix;
 }
