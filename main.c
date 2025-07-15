@@ -3,20 +3,23 @@
 
 void printGraph(Node AdjList[], int count) {
     for (int i = 0; i < count; i++) {
-        printf("%s -> ", AdjList[i].name);
-        if (AdjList[i].neighbor)
-            printf("%s\n", AdjList[i].neighbor->name);
-        else
-            printf("NULL\n");
+        printf("%s", AdjList[i].name);
+        Neighbor *curr = AdjList[i].neighbors;
+        while (curr) {
+            printf(" -> %s", curr->node->name);
+            curr = curr->next;
+        }
+        printf("\n");
     }
 }
 
-int main()
-{
+
+int main() {
     Node AdjList[20];
-    int AdjListCount;
-    AdjacencyMatrix AdjMatrix;
+    int AdjListCount = 0;
 
     import(AdjList, &AdjListCount);
     printGraph(AdjList, AdjListCount);
+
+    return 0;
 }
