@@ -1,12 +1,12 @@
 #define MAX_NAMES 20   
 typedef char Str8[9];
 
-typedef struct nodeTag
+struct nodeTag
 {
    Str8 name;
    struct nodeTag *neighbor;
-}Node;
-
+};
+typedef struct nodeTag Node;
 
 typedef struct
 {
