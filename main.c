@@ -1,13 +1,15 @@
 #include <stdio.h>
-#include "import.h"
+#include "import.c"
 
 void printGraph(Node AdjList[], int count) {
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) 
+    {
         printf("%s", AdjList[i].name);
-        Neighbor *curr = AdjList[i].neighbors;
-        while (curr) {
-            printf(" -> %s", curr->node->name);
-            curr = curr->next;
+        Node *curr = AdjList[i].neighbors;
+        while (curr) 
+        {
+            printf(" -> %s", curr->name);
+            curr = curr->neighbors;
         }
         printf("\n");
     }

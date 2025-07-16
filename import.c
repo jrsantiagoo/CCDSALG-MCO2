@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-int findOrAdd(Str8 name, Node AdjList[], int *count) 
+int findOrAdd(char *name, Node AdjList[], int *count) 
 {
     for (int i = 0; i < *count; i++) 
     {
@@ -16,23 +16,17 @@ int findOrAdd(Str8 name, Node AdjList[], int *count)
     return (*count) - 1;
 }
 
-void addNeighbor(Node *from, Node *to) 
+void addNeighbor(Node *node, char *name) 
 {
-    Neighbor *newN = malloc(sizeof(Neighbor));
-    if (newN) {
-        newN->node = to;
-        newN->next = NULL;
+    Node *newN = malloc(sizeof(Node));
+    if(newN != NULL) 
+    {
+        strcpy(newN->name, name);
+        newN->neighbors = NULL;
 
-        if (from->neighbors == NULL) 
+        if (node->neighbors == NULL) 
         {
-            from->neighbors = newN;
-        } 
-        else 
-        {
-            Neighbor *curr = from->neighbors;
-            while (curr->next != NULL)
-                curr = curr->next;
-            curr->next = newN;
+            node->neighbors = newN;
         }
     }
 }
@@ -40,10 +34,13 @@ void addNeighbor(Node *from, Node *to)
 
 void import(Node AdjList[], int *AdjListCount) {
     FILE *fp;
-    char fileName[21];
-    char line[200];
-    int lineCount = 0;
-    int actualCount = 0;
+    char    fileName[21],
+            line[200];
+    Str8    neighborName,
+            fromName;
+    int     lineCount = 0,
+            actualCount = 0,
+            fromIdx;
 
     printf("IMPORT\n");
     printf("Enter filename (including extension): ");
@@ -63,16 +60,19 @@ void import(Node AdjList[], int *AdjListCount) {
     {
         if (!fgets(line, sizeof(line), fp)) continue; //if we can't read a line, skip the entire iteration of this loop
 
-        char *fromName = strtok(line, " \n"); //delimeter is both the " " and the "\n" characters
-        int fromIdx = findOrAdd(fromName, AdjList, &actualCount);
-        char *toName = strtok(NULL, " \n"); //delimeter is both the " " and the "\n" characters
-
-        while (toName && strcmp(toName, "-1") != 0) //the loop will continue if there are more neighbors in the line
+        strcpy(fromName, strtok(line, " \n")); //delimeter is both the " " and the "\n" characters
+        fromIdx = findOrAdd(fromName, AdjList, &actualCount);
+        
+        Node *current = &AdjList[fromIdx];
+        do
         {
-            int toIdx = findOrAdd(toName, AdjList, &actualCount); //gets the index of the neighboring node
-            addNeighbor(&AdjList[fromIdx], &AdjList[toIdx]); //links the current node to its neighbor by creating a new Neighbor node and appending it to the from node's list.
-            toName = strtok(NULL, " \n"); //gets the next token in the line
-        }
+            strcpy(neighborName, strtok(NULL, " \n")); //delimeter is both the " " and the "\n" characters
+            if(strcmp(neighborName, "-1") != 0)
+            {
+                addNeighbor(current, neighborName);
+                current = current->neighbors;
+            }
+        } while(strcmp(neighborName, "-1") != 0);
     }
 
     fclose(fp);

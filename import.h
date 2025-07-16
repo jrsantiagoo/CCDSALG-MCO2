@@ -2,6 +2,6 @@
 #include <string.h>
 #include "main.h"
 
-int findOrAdd(Str8 name, Node AdjList[], int *count);
-void addNeighbor(Node *from, Node *to);
+int findOrAdd(char *name, Node AdjList[], int *count);
+void addNeighbor(Node *node, char *name);
 void import(Node AdjList[], int *AdjListCount);

@@ -3,14 +3,10 @@ typedef char Str8[9];
 
 typedef struct nodeTag Node;  // forward declaration
 
-typedef struct neighborTag {
-    Node *node;
-    struct neighborTag *next;
-} Neighbor;
-
-struct nodeTag {
+struct nodeTag 
+{
     Str8 name;
-    Neighbor *neighbors;
+    Node *neighbors;
 };
 
 typedef struct
