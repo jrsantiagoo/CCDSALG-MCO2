@@ -1,5 +1,4 @@
 #define IMPORT_H
-#include <string.h>
 #include "main.h"
 
 int findOrAdd(char *name, Node AdjList[], int *count);

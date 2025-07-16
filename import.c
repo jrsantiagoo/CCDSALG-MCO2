@@ -1,7 +1,4 @@
 #include "import.h"
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 
 int findOrAdd(char *name, Node AdjList[], int *count) 
 {
@@ -74,7 +71,7 @@ int ReadInputFile(char *fileName, Node AdjList[], int *AdjListCount)
     }
     else
     {
-        printf("Error: \"%s\" not found!\n", fileName);
+        printf("File %s not found.\n", fileName);
         return 0;
     }
 }

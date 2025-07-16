@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "main.h"
 #include "import.c"
 
 void printGraph(Node AdjList[], int count) {
@@ -20,8 +21,7 @@ int main() {
     int AdjListCount = 0;
     Str20 fileName;
 
-    printf("IMPORT\n");
-    printf("Enter filename (including extension): ");
+    printf("Input filename: ");
     scanf("%s", fileName);
 
     if(ReadInputFile(fileName, AdjList, &AdjListCount))
