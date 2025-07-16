@@ -68,10 +68,10 @@ int main() {
         BuildMatrix(AdjList, &AdjMatrix, nodeCount);
         printMatrix(AdjMatrix);
         sortNames(sortedNames, AdjMatrix.names, nodeCount);
-        for (int i = 0; i != 4; i++) {
-        printf("%s \n", sortedNames[i]);
-        }
-        
+
+        ProduceOutputFile2(strcat(graphName, "-DEGREE.TXT"), AdjMatrix, sortedNames);
+        getGraphName(inputFilename, graphName);
+
         ProduceOutputFile3(strcat(graphName, "-LIST.TXT"), AdjList, nodeCount);
         getGraphName(inputFilename, graphName);
         

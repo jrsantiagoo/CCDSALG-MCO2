@@ -4,8 +4,8 @@
 
 void ProduceOutputFile3(char *outputFilename, Node AdjList[], int count)
 {
-    FILE *fp;
-    int i;
+    FILE    *fp;
+    int     i;
 
     fp = fopen(outputFilename, "wt");
     if (fp != NULL) 
