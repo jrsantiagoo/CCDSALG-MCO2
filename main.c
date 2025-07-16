@@ -68,7 +68,9 @@ int main() {
         printMatrix(AdjMatrix);
 
         ProduceOutputFile3(strcat(graphName, "-LIST.TXT"), AdjList, nodeCount);
+        getGraphName(inputFilename, graphName);
         ProduceOutputFile4(strcat(graphName, "-MATRIX.TXT"), AdjMatrix);
+        getGraphName(inputFilename, graphName);
     }
 
     return 0;
