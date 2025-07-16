@@ -1,5 +1,6 @@
 #define MAX_NAMES 20   
 typedef char Str8[9];
+typedef char Str20[21];
 
 typedef struct nodeTag Node;  // forward declaration
 

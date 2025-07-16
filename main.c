@@ -15,13 +15,19 @@ void printGraph(Node AdjList[], int count) {
     }
 }
 
-
 int main() {
     Node AdjList[20];
     int AdjListCount = 0;
+    Str20 fileName;
 
-    import(AdjList, &AdjListCount);
-    printGraph(AdjList, AdjListCount);
+    printf("IMPORT\n");
+    printf("Enter filename (including extension): ");
+    scanf("%s", fileName);
+
+    if(ReadInputFile(fileName, AdjList, &AdjListCount))
+    {   
+        printGraph(AdjList, AdjListCount);
+    }
 
     return 0;
 }
