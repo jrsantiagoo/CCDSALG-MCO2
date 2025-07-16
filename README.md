@@ -18,9 +18,9 @@ edit edit
 ### Compile and run 
 
 ```
-cd CCDSALG-MCO1
-gcc main1.c -o main1.exe
-./main1.exe
+cd CCDSALG-MCO2
+gcc -Wall -std=c99 main.c main.exe
+./main.exe
 ```
 or
 ```

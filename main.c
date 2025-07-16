@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "main.h"
 #include "import.c"
 #include "graph.c"
@@ -10,7 +11,8 @@
 #include "output_file6.c"
 
 void printGraph(Node AdjList[], int count) {
-    for (int i = 0; i < count; i++) 
+    int i;
+    for (i = 0; i < count; i++) 
     {
         printf("%s", AdjList[i].name);
         Node *curr = AdjList[i].neighbors;
@@ -65,6 +67,7 @@ int main() {
         BuildMatrix(AdjList, &AdjMatrix, nodeCount);
         printMatrix(AdjMatrix);
 
+        ProduceOutputFile3(strcat(graphName, "-LIST.TXT"), AdjList, nodeCount);
         ProduceOutputFile4(strcat(graphName, "-MATRIX.TXT"), AdjMatrix);
     }
 
