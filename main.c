@@ -51,11 +51,12 @@ void printMatrix(AdjacencyMatrix AdjMatrix)
 }
 
 int main() {
-    Node AdjList[20];
+    Node AdjList[MAX_NODES];
     AdjacencyMatrix AdjMatrix;
     int nodeCount = 0;
     Str20 inputFilename;
     Str20 graphName;
+    Str8 sortedNames[MAX_NODES];
 
     printf("Input filename: ");
     scanf("%s", inputFilename);
@@ -66,9 +67,14 @@ int main() {
         printGraph(AdjList, nodeCount);
         BuildMatrix(AdjList, &AdjMatrix, nodeCount);
         printMatrix(AdjMatrix);
-
+        sortNames(sortedNames, AdjMatrix.names, nodeCount);
+        for (int i = 0; i != 4; i++) {
+        printf("%s \n", sortedNames[i]);
+        }
+        
         ProduceOutputFile3(strcat(graphName, "-LIST.TXT"), AdjList, nodeCount);
         getGraphName(inputFilename, graphName);
+        
         ProduceOutputFile4(strcat(graphName, "-MATRIX.TXT"), AdjMatrix);
         getGraphName(inputFilename, graphName);
     }

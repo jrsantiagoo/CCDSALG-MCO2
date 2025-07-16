@@ -1,4 +1,5 @@
 #include "main_helpers.h"
+#include "main.h"
 
 /*  Gets the name of a graph based on the filename.
     @param inputFilename the name of the input file
@@ -41,7 +42,27 @@ int searchName(char names[][9], char key[], int namesCount)
         return -1;
 }
 
-void sortNames(/*insert parameters*/)
+void sortNames(Str8 sorted[], Str8 unsorted[], int n)
 {
-    //insert code
+    //Copy unsorted to sorted
+    for (int i = 0; i < n; i++) {
+        strcpy(sorted[i], unsorted[i]); 
+    }
+
+    // Step 2: Selection Sort
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (strcmp(sorted[j], sorted[minIdx]) < 0) {
+                minIdx = j;
+            }
+        }
+        // Swap if needed
+        if (minIdx != i) {
+            Str8 temp;
+            strcpy(temp, sorted[i]);
+            strcpy(sorted[i], sorted[minIdx]);
+            strcpy(sorted[minIdx], temp);
+        }
+    }
 }
