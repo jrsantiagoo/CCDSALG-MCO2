@@ -1,6 +1,6 @@
 #ifndef MAIN_H
 #define MAIN_H
-#define MAX_NAMES 20  
+#define MAX_NODES 20  
 
 #include <stdio.h>
 #include <string.h>
@@ -19,9 +19,9 @@ struct nodeTag
 
 typedef struct
 {
-    int matrix[MAX_NAMES][MAX_NAMES];
-    Str8 name[MAX_NAMES];
-    int nameCount;
+    int matrix[MAX_NODES][MAX_NODES];
+    Str8 names[MAX_NODES];
+    int nodeCount;
 } AdjacencyMatrix;
 
 #endif
