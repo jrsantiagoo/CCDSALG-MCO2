@@ -61,17 +61,17 @@ void import(Node AdjList[], int *AdjListCount) {
 
     for (int i = 0; i < lineCount; i++) 
     {
-        if (!fgets(line, sizeof(line), fp)) continue;
+        if (!fgets(line, sizeof(line), fp)) continue; //if we can't read a line, skip the entire iteration of this loop
 
-        char *fromName = strtok(line, " \n");
+        char *fromName = strtok(line, " \n"); //delimeter is both the " " and the "\n" characters
         int fromIdx = findOrAdd(fromName, AdjList, &actualCount);
+        char *toName = strtok(NULL, " \n"); //delimeter is both the " " and the "\n" characters
 
-        char *toName = strtok(NULL, " \n");
-        while (toName && strcmp(toName, "-1") != 0) 
+        while (toName && strcmp(toName, "-1") != 0) //the loop will continue if there are more neighbors in the line
         {
-            int toIdx = findOrAdd(toName, AdjList, &actualCount);
-            addNeighbor(&AdjList[fromIdx], &AdjList[toIdx]);
-            toName = strtok(NULL, " \n");
+            int toIdx = findOrAdd(toName, AdjList, &actualCount); //gets the index of the neighboring node
+            addNeighbor(&AdjList[fromIdx], &AdjList[toIdx]); //links the current node to its neighbor by creating a new Neighbor node and appending it to the from node's list.
+            toName = strtok(NULL, " \n"); //gets the next token in the line
         }
     }
 
