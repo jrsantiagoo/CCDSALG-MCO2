@@ -1,5 +1,20 @@
 #include "main_helpers.h"
 
+/*  Gets the name of a graph based on the filename.
+    @param inputFilename the name of the input file
+    @param graphName the name of the graph
+    @return void
+*/
+void getGraphName(char *inputFilename, char *graphName)
+{
+    graphName[0] = inputFilename[0];
+    graphName[1] = '\0';
+    if(graphName[0] >= 'a')
+    {
+        graphName[0] -= 'a' - 'A';
+    }
+}
+
 /*  Searches for a name in an array of names.
     @param names the array of names
     @param key the name to be searched for

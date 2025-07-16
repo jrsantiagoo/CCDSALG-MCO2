@@ -2,6 +2,12 @@
 #include "main.h"
 #include "import.c"
 #include "graph.c"
+#include "output_file1.c"
+#include "output_file2.c"
+#include "output_file3.c"
+#include "output_file4.c"
+#include "output_file5.c"
+#include "output_file6.c"
 
 void printGraph(Node AdjList[], int count) {
     for (int i = 0; i < count; i++) 
@@ -23,17 +29,20 @@ void printMatrix(AdjacencyMatrix AdjMatrix)
 
     printf("\nADJACENCY MATRIX:\n");
     printf("Count: %d\n", AdjMatrix.nodeCount);
+
+    printf("%-9s", " ");
     for(i = 0; i < AdjMatrix.nodeCount; i++)
     {
-        printf("%s ", AdjMatrix.names[i]);
+        printf("%-9s", AdjMatrix.names[i]);
     }
     printf("\n");
 
     for(i = 0; i < AdjMatrix.nodeCount; i++)
     {
+        printf("%-9s", AdjMatrix.names[i]);
         for(j = 0; j < AdjMatrix.nodeCount; j++)
         {
-            printf("%d ", AdjMatrix.matrix[i][j]);
+            printf("%-9d", AdjMatrix.matrix[i][j]);
         }
         printf("\n");
     }
@@ -43,16 +52,20 @@ int main() {
     Node AdjList[20];
     AdjacencyMatrix AdjMatrix;
     int nodeCount = 0;
-    Str20 fileName;
+    Str20 inputFilename;
+    Str20 graphName;
 
     printf("Input filename: ");
-    scanf("%s", fileName);
+    scanf("%s", inputFilename);
 
-    if(ReadInputFile(fileName, AdjList, &nodeCount))
-    {   
+    if(ReadInputFile(inputFilename, AdjList, &nodeCount))
+    {  
+        getGraphName(inputFilename, graphName);
         printGraph(AdjList, nodeCount);
         BuildMatrix(AdjList, &AdjMatrix, nodeCount);
         printMatrix(AdjMatrix);
+
+        ProduceOutputFile4(strcat(graphName, "-MATRIX.TXT"), AdjMatrix);
     }
 
     return 0;
