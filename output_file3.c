@@ -19,7 +19,7 @@ void ProduceOutputFile3(char *outputFilename, Node AdjList[], int count)
                 fprintf(fp, "->%s", curr->name);
                 curr = curr->neighbors;
             }
-            fprintf(fp, "\\");
+            fprintf(fp, "->\\");
             fprintf(fp, "\n");
         }
     }
