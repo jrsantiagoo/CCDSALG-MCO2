@@ -8,8 +8,7 @@ void ProduceOutputFile2(char *outputFilename, AdjacencyMatrix AdjMatrix, Str8 so
     FILE    *fp;
     int     i, 
             j,
-            k,
-            l;
+            k;
     fp = fopen(outputFilename, "wt");
     if (fp != NULL) 
     {

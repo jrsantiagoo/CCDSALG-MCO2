@@ -1,11 +1,10 @@
 # CCDSALG MCO2
 
-edit edit
-Convex Hull (Application of Stack Data Structure & Sorting Algorithms)
+Social Network (Undirected Graph Application)
 
-edit edit
+
 ## 📌 Project Overview
-This project simulates a program that will compute the convex hull of a given set of 2D points using the Graham’s Scan algorithm
+This project designs and implement an undirected graph representation of relationships among members of a Social Networking Site (SNS), and implements two graph traversal algorithms (BFS and DFS)
 
 ## How to use
 
@@ -21,10 +20,4 @@ edit edit
 cd CCDSALG-MCO2
 gcc -Wall -std=c99 main.c main.exe
 ./main.exe
-```
-or
-```
-cd CCDSALG-MCO1
-gcc main2.c -o main2.exe
-./main2.exe
 ```
