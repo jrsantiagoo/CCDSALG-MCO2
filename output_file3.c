@@ -16,7 +16,7 @@ void ProduceOutputFile3(char *outputFilename, Node AdjList[], int count)
             Node *curr = AdjList[i].neighbors;
             while (curr) 
             {
-                fprintf(fp, " -> %s", curr->name);
+                fprintf(fp, "->%s", curr->name);
                 curr = curr->neighbors;
             }
             fprintf(fp, "\n");
