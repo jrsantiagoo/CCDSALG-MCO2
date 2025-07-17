@@ -26,7 +26,7 @@ void ProduceOutputFile2(char *outputFilename, AdjacencyMatrix AdjMatrix, Str8 so
                     break;
                 }
             }
-            fprintf(fp, "%s    %d\n", sortedNames[i], count);
+            fprintf(fp, "%-9s%d\n", sortedNames[i], count);
         }
     }
 }
