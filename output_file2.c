@@ -1,7 +1,4 @@
 #include "output_file2.h"
-#include "main.h"
-#include <stdio.h>
-#include <string.h>
 
 void ProduceOutputFile2(char *outputFilename, AdjacencyMatrix AdjMatrix, Str8 sortedNames[])
 {

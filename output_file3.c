@@ -1,6 +1,4 @@
 #include "output_file3.h"
-#include <stdio.h>
-#include <string.h>
 
 void ProduceOutputFile3(char *outputFilename, Node AdjList[], int count)
 {

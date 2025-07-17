@@ -1,8 +1,7 @@
-#include <stdio.h>
-#include <string.h>
 #include "main.h"
 #include "import.c"
 #include "graph.c"
+#include "queue.c"
 #include "output_file1.c"
 #include "output_file2.c"
 #include "output_file3.c"
