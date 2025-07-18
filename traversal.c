@@ -3,7 +3,7 @@
 #include "queue.c"
 #include "main_helpers.c"
 
-void visitNode(queue *Q, int isVisited[], int idx)
+void visitNodeBFS(queue *Q, int isVisited[], int idx)
 {
     isVisited[idx] = 1;
     enqueue(Q, idx);
@@ -81,7 +81,7 @@ queue BFS(AdjacencyMatrix AdjMatrix, char startNode[])
         nameIdx = dequeue(&mainQ);
         if(!isVisited[nameIdx])
         {
-            visitNode(&finalQ, isVisited, nameIdx);
+            visitNodeBFS(&finalQ, isVisited, nameIdx);
             //enqueue unvisitied neighbors to the temporary queue
             for(i = 0; i < AdjMatrix.nodeCount; i++)
                 if(AdjMatrix.matrix[nameIdx][i] == 1 && !isVisited[i])
