@@ -15,8 +15,12 @@ void sortQueue(queue *Q, char nodeNames[][9])
          tempName;
     int i, j, min, tempNum;
 
+    printf("\n");
     for(i = 0; i < Q->nodesCount; i++)
+    {   
+        printf("%d-%s ", Q->nodes[i], nodeNames[Q->nodes[i]]);
         strcpy(namesToSort[i], nodeNames[Q->nodes[i]]);
+    }
 
     for(i = 0; i < Q->nodesCount - 1; i++)
     {
@@ -39,8 +43,10 @@ void sortQueue(queue *Q, char nodeNames[][9])
         }
     }
 
+    printf("\n");
     for(i = 0; i < Q->nodesCount; i++)
         printf("%s ", namesToSort[i]);
+    printf("\n");
 }
 
 queue BFS(AdjacencyMatrix AdjMatrix, char startNode[])
@@ -69,14 +75,17 @@ queue BFS(AdjacencyMatrix AdjMatrix, char startNode[])
         if(!isVisited[nameIdx])
         {
             visitNode(&finalQ, isVisited, nameIdx);
+            printf("\nIteration: %d\n", x);//debug
             for(i = 0; i < AdjMatrix.nodeCount; i++)
             {
                 if(AdjMatrix.matrix[nameIdx][i] == 1 && !isVisited[i])
+                {
                     enqueue(&tempQ, i);
+                    printf("%d ", i);
+                }
             }
-            printf("\nIteration: %d\n", x);//debug
-            sortQueue(&tempQ, AdjMatrix.names);
             x++; //debug
+            sortQueue(&tempQ, AdjMatrix.names);
             while(!isEmpty(tempQ))
                 enqueue(&mainQ, dequeue(&tempQ));
         }
