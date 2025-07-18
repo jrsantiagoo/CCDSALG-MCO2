@@ -11,7 +11,7 @@ void ProduceOutputFile5(char            outputFilename[],
                         AdjacencyMatrix AdjMatrix, 
                         char            startNode[])
 {
-    FILE *fp;
+    FILE  *fp;
     queue BFSsequence = BFS(AdjMatrix, startNode);
 
     fp = fopen(outputFilename, "wt");

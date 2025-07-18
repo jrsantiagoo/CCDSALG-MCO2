@@ -3,7 +3,7 @@
 #include "main.h"
 
 /*  The struct that represents a queue of nodes.
-    @param the array of nodes
+    @param nodes the array of nodes
     @param head the start of the queue
     @param tail the end of the queue
     @param nodesCount the number of nodes currently in the queue

@@ -34,7 +34,8 @@ int isEmpty(queue Q)
     @param x the element to be added
     @return void
 */
-void enqueue(queue *Q, int x)
+void enqueue(queue *Q, 
+             int   x)
 {
     if(!isFull(*Q))
     {

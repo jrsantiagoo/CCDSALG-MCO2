@@ -5,10 +5,12 @@
     @param AdjMatrix the Adjacency Matrix
     @return void
 */
-void ProduceOutputFile4(char outputFilename[], AdjacencyMatrix AdjMatrix)
+void ProduceOutputFile4(char            outputFilename[], 
+                        AdjacencyMatrix AdjMatrix)
 {
-    FILE *fp;
-    int i, j;
+    FILE    *fp;
+    int     i, 
+            j;
 
     fp = fopen(outputFilename, "wt");
     if(fp != NULL)
