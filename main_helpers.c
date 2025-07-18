@@ -1,3 +1,5 @@
+#ifndef HELPERS_C
+#define HELPERS_C
 #include "main_helpers.h"
 #include "main.h"
 
@@ -66,3 +68,5 @@ void sortNames(Str8 sorted[], Str8 unsorted[], int n)
         }
     }
 }
+
+#endif

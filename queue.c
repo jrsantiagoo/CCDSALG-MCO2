@@ -49,3 +49,22 @@ int dequeue(queue *Q)
     
     return temp;
 }
+
+//for testing only
+void printQueue(queue Q)
+{
+    int i, h = Q.head;
+
+    printf("Count: %d\n", Q.nodesCount);
+    for(i = 0; i < Q.nodesCount; i++)
+    {
+        printf("%d ", Q.nodes[h]);
+        if(h < MAX_NODES)
+            h++;
+        else
+            h = 0;
+    }
+    printf("\n");
+    printf("Head: %d\n", Q.head);
+    printf("Tail: %d\n", Q.tail);
+}
