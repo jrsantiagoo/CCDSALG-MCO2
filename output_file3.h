@@ -1,3 +1,3 @@
 #include "main.h"
 
-void ProduceOutputFile3(char *outputFilename, Node AdjList[], int count);
+void ProduceOutputFile3(char outputFilename[], Node AdjList[], int count);

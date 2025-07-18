@@ -1,7 +1,15 @@
 #include "output_file5.h"
 #include "traversal.c"
 
-void ProduceOutputFile5(char outputFilename[], AdjacencyMatrix AdjMatrix, char startNode[])
+/*  Writes the Breadth First Search sequence of a graph given a start node to a file.
+    @param outputFilename the name of the output file and extension
+    @param AdjMatrix the Adjacency Matrix
+    @param startNode the name of the start node
+    @return void
+*/
+void ProduceOutputFile5(char            outputFilename[], 
+                        AdjacencyMatrix AdjMatrix, 
+                        char            startNode[])
 {
     FILE *fp;
     queue BFSsequence = BFS(AdjMatrix, startNode);
@@ -10,9 +18,8 @@ void ProduceOutputFile5(char outputFilename[], AdjacencyMatrix AdjMatrix, char s
     if(fp != NULL)
     {
         while(!isEmpty(BFSsequence))
-        {
             fprintf(fp, "%s ", AdjMatrix.names[dequeue(&BFSsequence)]);
-        }
+        
         fclose(fp);
     }
 }

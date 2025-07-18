@@ -8,7 +8,8 @@
     @param graphName the name of the graph
     @return void
 */
-void getGraphName(char *inputFilename, char *graphName)
+void getGraphName(char *inputFilename, 
+                  char *graphName)
 {
     graphName[0] = inputFilename[0];
     graphName[1] = '\0';
@@ -24,16 +25,17 @@ void getGraphName(char *inputFilename, char *graphName)
     @param namesCount the number of names
     @return the index if found or -1 if not found
 */
-int searchName(char names[][9], char key[], int namesCount)
+int searchName(char  names[][9], 
+               char  key[], 
+               int   namesCount)
 {
-    int i = 0, found = 0;
+    int i = 0, 
+        found = 0;
 
     while(i < namesCount && !found)
     {
         if(strcmp(key, names[i]) == 0)
-        {
             found = 1;
-        }
         else
             i++;
     }
@@ -44,29 +46,38 @@ int searchName(char names[][9], char key[], int namesCount)
         return -1;
 }
 
-void sortNames(Str8 sorted[], Str8 unsorted[], int n)
+/*  Takes an array of names and stores a sorted 
+    version of the array in a new array of names.
+    @param sorted the array where the sorted names will be stored
+    @param unsorted the given unsorted array of names
+    @param n the number of names
+    @return void
+*/
+void sortNames(Str8  sorted[], 
+               Str8  unsorted[], 
+               int   n)
 {
-    //Copy unsorted to sorted
-    for (int i = 0; i < n; i++) 
-    {
-        strcpy(sorted[i], unsorted[i]); 
-    }
+    int   i,
+          j,
+          minIdx;
+    Str8  temp;
 
-    // Step 2: Selection Sort
-    for (int i = 0; i < n - 1; i++) 
+    //Copy unsorted to sorted
+    for (i = 0; i < n; i++) 
+        strcpy(sorted[i], unsorted[i]); 
+    
+    //Selection Sort
+    for (i = 0; i < n - 1; i++) 
     {
-        int minIdx = i;
-        for (int j = i + 1; j < n; j++) 
+        minIdx = i;
+        for (j = i + 1; j < n; j++) 
         {
             if (strcmp(sorted[j], sorted[minIdx]) < 0) 
-            {
                 minIdx = j;
-            }
         }
         // Swap if needed
         if (minIdx != i) 
         {
-            Str8 temp;
             strcpy(temp, sorted[i]);
             strcpy(sorted[i], sorted[minIdx]);
             strcpy(sorted[minIdx], temp);

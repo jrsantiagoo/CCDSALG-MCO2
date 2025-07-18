@@ -8,6 +8,7 @@
 #include "output_file5.c"
 #include "output_file6.c"
 
+//to be removed
 void printGraph(Node AdjList[], int count) {
     int i;
     for (i = 0; i < count; i++) 
@@ -23,6 +24,7 @@ void printGraph(Node AdjList[], int count) {
     }
 }
 
+//to be removed
 void printMatrix(AdjacencyMatrix AdjMatrix)
 {
     int i, j;
@@ -49,14 +51,14 @@ void printMatrix(AdjacencyMatrix AdjMatrix)
 }
 
 int main() {
-    Node AdjList[MAX_NODES];
+    Node            AdjList[MAX_NODES];
     AdjacencyMatrix AdjMatrix;
-    int nodeCount = 0;
-    Str20 inputFilename;
-    Str20 outputFilename;
-    Str20 graphName;
-    Str8 startNode;
-    Str8 sortedNames[MAX_NODES];
+    int             nodeCount = 0;
+    Str20           inputFilename,
+                    outputFilename,
+                    graphName; //stored as a string for concatenation
+    Str8            startNode, //ID of the start node for the traversals
+                    sortedNames[MAX_NODES];
 
     printf("Input filename: ");
     scanf(" %s", inputFilename);
@@ -87,13 +89,10 @@ int main() {
             //ProduceOutputFile6(strcat(strcpy(outputFilename, graphName), "-DFS.TXT"), *insert needed params*);
         }
         else
-        {
             printf("Vertex %s not found.", startNode);
-        }
     }
     else
         printf("File %s not found.\n", inputFilename);
     
-
     return 0;
 }

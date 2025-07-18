@@ -7,7 +7,9 @@
     @param nodeCount the number of nodes
     @return void
 */
-void BuildMatrix(Node AdjList[], AdjacencyMatrix *AdjMatrix, int nodeCount)
+void BuildMatrix(Node            AdjList[], 
+                 AdjacencyMatrix *AdjMatrix, 
+                 int             nodeCount)
 {
     int     i, 
             j, 

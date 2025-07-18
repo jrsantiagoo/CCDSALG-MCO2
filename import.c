@@ -1,12 +1,24 @@
 #include "import.h"
 
-int findOrAdd(char *name, Node AdjList[], int *count) 
+/*  Checks if a given name already exists in an Adjacency List
+    or creates a new node in the List if it doesn't exist yet.
+    @param name the name of the node
+    @param AdjList the Adjacency List
+    @param count the address of the number of nodes
+    @return the index of the node
+*/
+int findOrAdd(char  *name, 
+              Node  AdjList[], 
+              int   *count) 
 {
-    for (int i = 0; i < *count; i++) 
-    {
+    int i;
+
+    for (i = 0; i < *count; i++) 
+    { //check if the node exists in the list
         if (strcmp(AdjList[i].name, name) == 0)
             return i;
     }
+    //create a new node if it doesn't exist
     strcpy(AdjList[*count].name, name);
     AdjList[*count].neighbors = NULL;
     (*count)++;
@@ -18,7 +30,8 @@ int findOrAdd(char *name, Node AdjList[], int *count)
     @param name the name of the new node
     @return void
 */
-void addNeighbor(Node *node, char *name) 
+void addNeighbor(Node *node, 
+                 char *name) 
 {
     Node *newN = malloc(sizeof(Node)); //create new node
     if(newN != NULL) 
@@ -39,7 +52,9 @@ void addNeighbor(Node *node, char *name)
     @param nodeCount the address of the number of nodes
     @return 1 if successfully imported or 0 if not
 */
-int ReadInputFile(char *fileName, Node AdjList[], int *nodeCount) 
+int ReadInputFile(char  *fileName, 
+                  Node  AdjList[], 
+                  int   *nodeCount) 
 {
     FILE    *fp;
     char    line[200];
@@ -77,7 +92,7 @@ int ReadInputFile(char *fileName, Node AdjList[], int *nodeCount)
 
         fclose(fp);
         *nodeCount = actualCount;
-        printf("Import completed. Unique nodes: %d\n", *nodeCount);
+        printf("Import completed. Unique nodes: %d\n", *nodeCount); //to be removed
         return 1;
     }
     return 0;

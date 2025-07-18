@@ -1,21 +1,34 @@
-#include "main.h"
 #include "traversal.h"
 #include "queue.c"
 #include "main_helpers.c"
 
-void visitNodeBFS(queue *Q, int isVisited[], int idx)
+/*  Marks a node as visited and adds the node to the final sequence queue.
+    @param Q the address of the final sequence queue
+    @param isVisited the array that the visit status of a node
+    @param node the node that was visited
+    @return void
+*/
+void visitNodeBFS(queue *Q, 
+                  int   isVisited[], 
+                  int   node)
 {
-    isVisited[idx] = 1;
-    enqueue(Q, idx);
+    isVisited[node] = 1;
+    enqueue(Q, node);
 }
 
-void sortQueue(queue *Q, char nodeNames[][9])
+/*  Sorts the elements of a queue
+    @param Q the address of the queue
+    @param nodeNames the string array of node names
+    @return void
+*/
+void sortQueue(queue  *Q, 
+               char   nodeNames[][9])
 {
     Str8    namesToSort[MAX_NODES], //array of names as basis for the sorting
             tempName; //for swapping
             /*Array to contain the elements of the queue
               needed since indices of the queue (head/tail) may differ from
-              that of the namesToSort array
+              that of the namesToSort array.
             */
     int     qArrToSort[MAX_NODES], 
             numNodes = Q->nodesCount,
@@ -29,7 +42,7 @@ void sortQueue(queue *Q, char nodeNames[][9])
         qArrToSort[i] = dequeue(Q);
         strcpy(namesToSort[i], nodeNames[qArrToSort[i]]);
     }
-
+    //selection sort
     for(i = 0; i < numNodes - 1; i++)
     {
         min = i;
@@ -56,7 +69,13 @@ void sortQueue(queue *Q, char nodeNames[][9])
         enqueue(Q, qArrToSort[i]);
 }
 
-queue BFS(AdjacencyMatrix AdjMatrix, char startNode[])
+/*  Facilitates a Breadth First Search on a graph given a start node.
+    @param AdjMatrix the Adjacency Matrix representation of the graph
+    @param startNode the name of the start node
+    @return the queue containing the BFS sequence
+*/
+queue BFS(AdjacencyMatrix AdjMatrix, 
+          char            startNode[])
 {
     int     isVisited[MAX_NODES], //checker for if the node was already visited
             i, 

@@ -1,17 +1,26 @@
 #include "output_file2.h"
 
-void ProduceOutputFile2(char *outputFilename, AdjacencyMatrix AdjMatrix, Str8 sortedNames[])
+/*  Writes the degree of each node to a file.
+    @param outputFilename the name of the output file and extension
+    @param AdjMatrix the Adjacency Matrix
+    @param sortedNames the sorted array of names
+    @return void
+*/
+void ProduceOutputFile2(char            outputFilename[], 
+                        AdjacencyMatrix AdjMatrix, 
+                        Str8            sortedNames[])
 {
     FILE    *fp;
     int     i, 
             j,
-            k;
+            k, 
+            count;
     fp = fopen(outputFilename, "wt");
     if (fp != NULL) 
     {
         for (i = 0; i < AdjMatrix.nodeCount; i++) 
         {
-            int     count = 0;
+            count = 0;
             for (j = 0; j < AdjMatrix.nodeCount; j++) 
             {
                 if (strcmp(sortedNames[i], AdjMatrix.names[j]) == 0)
