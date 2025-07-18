@@ -11,21 +11,24 @@ void visitNode(queue *Q, int isVisited[], int idx)
 
 void sortQueue(queue *Q, char nodeNames[][9])
 {
-    Str8 namesToSort[MAX_NODES],
-         tempName;
-    int i, j, min, tempNum;
+    Str8    namesToSort[MAX_NODES],
+            tempName;
+    int     qArrToSort[MAX_NODES],
+            numNodes = Q->nodesCount;
+    int     i, j, min, tempNum;
 
     printf("\n");
-    for(i = 0; i < Q->nodesCount; i++)
+    for(i = 0; i < numNodes; i++)
     {   
-        printf("%d-%s ", Q->nodes[i], nodeNames[Q->nodes[i]]);
-        strcpy(namesToSort[i], nodeNames[Q->nodes[i]]);
+        qArrToSort[i] = dequeue(Q);
+        strcpy(namesToSort[i], nodeNames[qArrToSort[i]]);
+        printf("%d-%s ", qArrToSort[i], nodeNames[qArrToSort[i]]);
     }
 
-    for(i = 0; i < Q->nodesCount - 1; i++)
+    for(i = 0; i < numNodes - 1; i++)
     {
         min = i;
-        for(j = i + 1; j < Q->nodesCount; j++)
+        for(j = i + 1; j < numNodes; j++)
         {
             if(strcmp(namesToSort[j], namesToSort[min]) < 0)
                 min = j;
@@ -37,15 +40,22 @@ void sortQueue(queue *Q, char nodeNames[][9])
             strcpy(namesToSort[i], namesToSort[min]);
             strcpy(namesToSort[min], tempName);
             
-            tempNum = Q->nodes[i];
-            Q->nodes[i] = Q->nodes[min];
-            Q->nodes[min] = tempNum;            
+            tempNum = qArrToSort[i];
+            qArrToSort[i] = qArrToSort[min];
+            qArrToSort[min] = tempNum;            
         }
+    }
+
+    for(i = 0; i < numNodes; i++)
+    {
+        enqueue(Q, qArrToSort[i]);
     }
 
     printf("\n");
     for(i = 0; i < Q->nodesCount; i++)
-        printf("%s ", namesToSort[i]);
+    {
+        printf("%d-%s ", qArrToSort[i], nodeNames[qArrToSort[i]]);
+    }
     printf("\n");
 }
 
