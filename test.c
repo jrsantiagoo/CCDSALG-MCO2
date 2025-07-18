@@ -8,7 +8,7 @@ int main() {
     AdjacencyMatrix AdjMatrix;
     int nodeCount = 0;
     Str20 inputFilename;
-    Str20 graphName;
+    Str8 startName;
     Str8 sortedNames[MAX_NODES];
 
     printf("Input filename: ");
@@ -18,7 +18,15 @@ int main() {
     {  
         BuildMatrix(AdjList, &AdjMatrix, nodeCount);
 
-        BFS(AdjMatrix, "Hal");
+        printf("Start Node: ");
+        scanf("%s", startName);
+        queue Q = BFS(AdjMatrix, startName);
+
+        printf("\nBFS Traversal:\n");
+        for(int i = 0; i < nodeCount; i++)
+        {
+            printf("%s ", AdjMatrix.names[Q.nodes[i]]);
+        }
     }
 
     return 0;

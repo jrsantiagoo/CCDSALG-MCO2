@@ -37,7 +37,7 @@ int dequeue(queue *Q)
     int temp = -1;
     if(!isEmpty(*Q))
     {
-        temp = Q->head;
+        temp = Q->nodes[Q->head];
         Q->nodesCount--;
         if(Q->head < MAX_NODES)
             Q->head++;

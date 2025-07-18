@@ -3,26 +3,84 @@
 #include "queue.c"
 #include "main_helpers.c"
 
-void BFS(AdjacencyMatrix AdjMatrix, char startNode[])
+void visitNode(queue *Q, int isVisited[], int idx)
+{
+    isVisited[idx] = 1;
+    enqueue(Q, idx);
+}
+
+void sortQueue(queue *Q, char nodeNames[][9])
+{
+    Str8 namesToSort[MAX_NODES],
+         tempName;
+    int i, j, min, tempNum;
+
+    for(i = 0; i < Q->nodesCount; i++)
+        strcpy(namesToSort[i], nodeNames[Q->nodes[i]]);
+
+    for(i = 0; i < Q->nodesCount - 1; i++)
+    {
+        min = i;
+        for(j = i + 1; j < Q->nodesCount; j++)
+        {
+            if(strcmp(namesToSort[j], namesToSort[min]) < 0)
+                min = j;
+        }
+
+        if(min != i)
+        {
+            strcpy(tempName, namesToSort[i]);
+            strcpy(namesToSort[i], namesToSort[min]);
+            strcpy(namesToSort[min], tempName);
+            
+            tempNum = Q->nodes[i];
+            Q->nodes[i] = Q->nodes[min];
+            Q->nodes[min] = tempNum;            
+        }
+    }
+
+    for(i = 0; i < Q->nodesCount; i++)
+        printf("%s ", namesToSort[i]);
+}
+
+queue BFS(AdjacencyMatrix AdjMatrix, char startNode[])
 {
     int     isVisited[MAX_NODES],
-            visitedCount = 0,
             i, 
             nameIdx;
-    queue   main,
-            temp,
-            final;
+    queue   mainQ,
+            tempQ,
+            finalQ;
 
     //set status of all nodes to unvisited
     for(i = 0; i < AdjMatrix.nodeCount; i++)
         isVisited[i] = 0;
     
-    create(&main);
-    create(&temp);
-    create(&final);
+    create(&mainQ);
+    create(&tempQ);
+    create(&finalQ);
 
     nameIdx = searchName(AdjMatrix.names, startNode, AdjMatrix.nodeCount);
-    enqueue(&main, nameIdx);
+    enqueue(&mainQ, nameIdx);
+    int x = 1;
+    while(!isEmpty(mainQ))
+    {        
+        nameIdx = dequeue(&mainQ);
+        if(!isVisited[nameIdx])
+        {
+            visitNode(&finalQ, isVisited, nameIdx);
+            for(i = 0; i < AdjMatrix.nodeCount; i++)
+            {
+                if(AdjMatrix.matrix[nameIdx][i] == 1 && !isVisited[i])
+                    enqueue(&tempQ, i);
+            }
+            printf("\nIteration: %d\n", x);//debug
+            sortQueue(&tempQ, AdjMatrix.names);
+            x++; //debug
+            while(!isEmpty(tempQ))
+                enqueue(&mainQ, dequeue(&tempQ));
+        }
+    }
 
-    printQueue(main);
+    return finalQ;
 }
