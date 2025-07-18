@@ -73,5 +73,4 @@ void sortNames(Str8 sorted[], Str8 unsorted[], int n)
         }
     }
 }
-
 #endif

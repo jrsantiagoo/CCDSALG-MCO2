@@ -80,9 +80,5 @@ int ReadInputFile(char *fileName, Node AdjList[], int *nodeCount)
         printf("Import completed. Unique nodes: %d\n", *nodeCount);
         return 1;
     }
-    else
-    {
-        printf("File %s not found.\n", fileName);
-        return 0;
-    }
+    return 0;
 }

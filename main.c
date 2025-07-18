@@ -1,7 +1,6 @@
 #include "main.h"
 #include "import.c"
 #include "graph.c"
-#include "queue.c"
 #include "output_file1.c"
 #include "output_file2.c"
 #include "output_file3.c"
@@ -54,29 +53,47 @@ int main() {
     AdjacencyMatrix AdjMatrix;
     int nodeCount = 0;
     Str20 inputFilename;
+    Str20 outputFilename;
     Str20 graphName;
+    Str8 startNode;
     Str8 sortedNames[MAX_NODES];
 
     printf("Input filename: ");
-    scanf("%s", inputFilename);
+    scanf(" %s", inputFilename);
 
     if(ReadInputFile(inputFilename, AdjList, &nodeCount))
     {  
-        getGraphName(inputFilename, graphName);
-        printGraph(AdjList, nodeCount);
+        printGraph(AdjList, nodeCount); // to be removed
         BuildMatrix(AdjList, &AdjMatrix, nodeCount);
-        printMatrix(AdjMatrix);
+        printMatrix(AdjMatrix); // to be removed
         sortNames(sortedNames, AdjMatrix.names, nodeCount);
 
-        ProduceOutputFile2(strcat(graphName, "-DEGREE.TXT"), AdjMatrix, sortedNames);
-        getGraphName(inputFilename, graphName);
-
-        ProduceOutputFile3(strcat(graphName, "-LIST.TXT"), AdjList, nodeCount);
         getGraphName(inputFilename, graphName);
         
-        ProduceOutputFile4(strcat(graphName, "-MATRIX.TXT"), AdjMatrix);
-        getGraphName(inputFilename, graphName);
+        //ProduceOutputFile1(strcat(strcpy(outputFilename, graphName), "-SET.TXT"), *insert needed params*);
+
+        ProduceOutputFile2(strcat(strcpy(outputFilename, graphName), "-DEGREE.TXT"), AdjMatrix, sortedNames);
+
+        ProduceOutputFile3(strcat(strcpy(outputFilename, graphName), "-LIST.TXT"), AdjList, nodeCount);
+        
+        ProduceOutputFile4(strcat(strcpy(outputFilename, graphName), "-MATRIX.TXT"), AdjMatrix);
+
+        printf("Input start vertex for the traversal: ");
+        scanf(" %s", startNode);
+        if(searchName(sortedNames, startNode, nodeCount) != -1)
+        {
+            ProduceOutputFile5(strcat(strcpy(outputFilename, graphName), "-BFS.TXT"), AdjMatrix, startNode);
+
+            //ProduceOutputFile6(strcat(strcpy(outputFilename, graphName), "-DFS.TXT"), *insert needed params*);
+        }
+        else
+        {
+            printf("Vertex %s not found.", startNode);
+        }
     }
+    else
+        printf("File %s not found.\n", inputFilename);
+    
 
     return 0;
 }
