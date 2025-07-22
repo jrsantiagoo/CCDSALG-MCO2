@@ -72,7 +72,7 @@ int main() {
 
         getGraphName(inputFilename, graphName);
         
-        //ProduceOutputFile1(strcat(strcpy(outputFilename, graphName), "-SET.TXT"), *insert needed params*);
+        ProduceOutputFile1(strcat(strcpy(outputFilename, graphName), "-SET.TXT"), AdjList, AdjMatrix, nodeCount, sortedNames, graphName);
 
         ProduceOutputFile2(strcat(strcpy(outputFilename, graphName), "-DEGREE.TXT"), AdjMatrix, sortedNames);
 

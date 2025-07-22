@@ -34,5 +34,6 @@ void ProduceOutputFile2(char            outputFilename[],
             }
             fprintf(fp, "%-9s%d\n", sortedNames[i], count);
         }
+        fclose(fp);
     }
 }

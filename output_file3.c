@@ -28,5 +28,6 @@ void ProduceOutputFile3(char  outputFilename[],
             fprintf(fp, "->\\"); //null
             fprintf(fp, "\n");
         }
+        fclose(fp);
     }
 }
