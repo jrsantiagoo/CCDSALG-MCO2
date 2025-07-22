@@ -4,6 +4,7 @@
 /*  Writes the vertices and edges of a given graph.
     @param outputFilename: the name of the output file and extension
     @param AdjList: the Adjacency List
+    @param AdjMatrix: Adjacency Matrix representation of the graph
     @param count: the number of nodes
     @param sortedNames: the sorted array of names
     @param graphName: the name of the graph
@@ -14,7 +15,8 @@ void ProduceOutputFile1(char  outputFilename[],
                         AdjacencyMatrix AdjMatrix,
                         int   count,
                         Str8 sortedNames[],
-                        Str20 graphName){
+                        Str20 graphName)
+{
     FILE    *fp;
     int     i, j, nCount;
     Str8    low, high, unsortedNeighbors[MAX_NODES], sortedNeighbors[MAX_NODES];
@@ -22,7 +24,6 @@ void ProduceOutputFile1(char  outputFilename[],
     fp = fopen(outputFilename, "wt");
     if (fp != NULL) 
     {
-
         //writes the vertices of the graph
         fprintf(fp, "V(%s)={", graphName);
         for (i = 0; i < count-1; i++) 
@@ -34,20 +35,22 @@ void ProduceOutputFile1(char  outputFilename[],
         //writes edges
         fprintf(fp, "E(%s)={", graphName);
         for (i = 0; i < count; i++) 
-        {   //write node names
+        {   
             nCount = 0;
-            strcpy(low, sortedNames[i]);
+            strcpy(low, sortedNames[i]); //low is the current node being checked on
             Node *curr = AdjList[searchName(AdjMatrix.names,low,count)].neighbors;
             while (curr) 
-            {   //compare if low is less than high name. If yes, print (low, high)
+            {   
                 strcpy(unsortedNeighbors[nCount], curr->name);
                 nCount++;
                 curr = curr->neighbors;
             }
             sortNames(sortedNeighbors,unsortedNeighbors,nCount);
-            for (j = 0; j < nCount; j++){
+            for (j = 0; j < nCount; j++)
+            {
                 strcpy(high, sortedNeighbors[j]);
-                if (strcmp(low, high) < 0){
+                if (strcmp(low, high) < 0) //comparison makes sure that edges arent repeated, since they are sorted.
+                {
                     fprintf(fp, "(%s,%s)", low, high);
                     fprintf(fp, ",");
                 }
