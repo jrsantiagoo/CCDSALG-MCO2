@@ -1,11 +1,12 @@
 #include "output_file1.h"
 #include "main_helpers.c"
 
-/*  Writes the Adjacency List representation of a given graph to a file.
-    @param outputFilename the name of the output file and extension
-    @param AdjList the Adjacency List
-    @param count the number of nodes
-    @param sortedNames the sorted array of names
+/*  Writes the vertices and edges of a given graph.
+    @param outputFilename: the name of the output file and extension
+    @param AdjList: the Adjacency List
+    @param count: the number of nodes
+    @param sortedNames: the sorted array of names
+    @param graphName: the name of the graph
     @return void
 */
 void ProduceOutputFile1(char  outputFilename[], 
@@ -52,7 +53,7 @@ void ProduceOutputFile1(char  outputFilename[],
                 }
             }
         }
-        fseek(fp, -1, SEEK_CUR);
+        fseek(fp, -1, SEEK_CUR); //goes back a character to remove the last comma
         fprintf(fp, "}");
         fclose(fp);
     }
