@@ -2,8 +2,7 @@
 #include <stdio.h>
 
 /*  Creates a stack and initializes
-    its top and nextToTop values to
-    -1 and -2 respectively.
+    its top value to -1
     @param st The address of the stack to be created
     @return void
 */

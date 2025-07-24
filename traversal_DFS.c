@@ -25,7 +25,7 @@ stack DFS(AdjacencyMatrix AdjMatrix, char startNode[]){
     for(i = 0; i < AdjMatrix.nodeCount; i++)
         isVisited[i] = 0;
     
-    //initialize needed stack
+    //initialize needed stacks
     createStack(&mainSt);
     createStack(&finalSt);
 
@@ -34,29 +34,10 @@ stack DFS(AdjacencyMatrix AdjMatrix, char startNode[]){
     isVisited[nameIdx] = 1;
     traverseDFS(AdjMatrix, &mainSt, isVisited, nameIdx);
 
-    for(i = 0; i < AdjMatrix.nodeCount; i++){
+    for(i = 0; i < AdjMatrix.nodeCount; i++){ //reverses order of stack basically for output
         push(&finalSt, pop(&mainSt));
     }
 
-    
     return finalSt;
-
-    /*
-    while (!isEmpty(&mainSt)){
-        nameIdx = pop(&mainSt);
-        if(!isVisited[nameIdx])
-        {
-            visitNodeDFS(&finalSt, isVisited, nameIdx);
-            //enqueue unvisitied neighbors to the temporary queue
-            for(i = 0; i < AdjMatrix.nodeCount; i++)
-                if(AdjMatrix.matrix[nameIdx][i] == 1 && !isVisited[i])
-                    enqueue(&tempSt, i);
-            //sort temporary stack
-            sortQueue(&tempSt, AdjMatrix.names);
-            //enqueue sorted elements of temporary to the main stack
-            while(!isEmpty(tempSt))
-                enqueue(&mainSt, dequeue(&tempQ));
-        }
-    }*/
 }
 

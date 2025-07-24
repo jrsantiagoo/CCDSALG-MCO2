@@ -1,7 +1,7 @@
 #include "output_file6.h"
 #include "traversal_DFS.c"
 
-/*  Writes the Breadth First Search sequence of a graph given a start node to a file.
+/*  Writes the Depth First Search sequence of a graph given a start node to a file.
     @param outputFilename the name of the output file and extension
     @param AdjMatrix the Adjacency Matrix
     @param startNode the name of the start node
