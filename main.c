@@ -86,7 +86,7 @@ int main() {
         {
             ProduceOutputFile5(strcat(strcpy(outputFilename, graphName), "-BFS.TXT"), AdjMatrix, startNode);
 
-            //ProduceOutputFile6(strcat(strcpy(outputFilename, graphName), "-DFS.TXT"), *insert needed params*);
+            ProduceOutputFile6(strcat(strcpy(outputFilename, graphName), "-DFS.TXT"), AdjMatrix, startNode);
         }
         else
             printf("Vertex %s not found.", startNode);
