@@ -12,8 +12,10 @@
 */
 void traverseDFS(AdjacencyMatrix AdjMatrix, stack *mainSt, int isVisited[], int nodeIndex){
     int i;
-    for (i = 0; i < AdjMatrix.nodeCount; i++ ){ 
-        if (AdjMatrix.matrix[nodeIndex][i] == 1 && isVisited[i] != 1 ){ //checks each neighbor of a node if it has been visited
+    for (i = 0; i < AdjMatrix.nodeCount; i++ )
+    { 
+        if (AdjMatrix.matrix[nodeIndex][i] == 1 && isVisited[i] != 1 ) //checks each neighbor of a node if it has been visited
+        {               
             isVisited[i] = 1;
             push(mainSt, i);
             traverseDFS(AdjMatrix, mainSt, isVisited, i); //visits the node then traverses through its neighbors
