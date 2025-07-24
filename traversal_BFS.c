@@ -1,4 +1,4 @@
-#include "traversal.h"
+#include "traversal_BFS.h"
 #include "queue.c"
 #include "main_helpers.c"
 

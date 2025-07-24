@@ -1,5 +1,5 @@
 #include "output_file5.h"
-#include "traversal.c"
+#include "traversal_BFS.c"
 
 /*  Writes the Breadth First Search sequence of a graph given a start node to a file.
     @param outputFilename the name of the output file and extension
