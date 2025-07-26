@@ -1,22 +1,12 @@
+/*  Programmer: Santiago
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "main.h"
 #include "bonus-helpers.c"
 #include "import.c"
 #include "graph.c"
 #include "output_file7.c"
-
-void printEdgeList(EdgeList eList)
-{
-    int i; 
-
-    for(i = 0; i < eList.edgesCount; i++)
-    {
-        printf("(%s,%s)", eList.edges[i].nodeA, eList.edges[i].nodeB);
-        if(i < eList.edgesCount - 1)
-            printf(",");
-        
-    }
-    printf("\n");
-}
 
 int main() {
     Node            AdjListMain[MAX_NODES],
@@ -34,14 +24,14 @@ int main() {
     Str8            sortedNamesMain[MAX_NODES],
                     sortedNamesSub[MAX_NODES];
 
-    printf("Input filename of main graph: ");
+    printf("Input filename of the first graph: ");
     scanf(" %s", inputFilename);
 
     if(ReadInputFile(inputFilename, AdjListMain, &nodeCountMain))
     {
         getGraphName(inputFilename, graphNameMain);
 
-        printf("Input filename of subgraph: ");
+        printf("Input filename of second graph: ");
         scanf(" %s", inputFilename);
         if(ReadInputFile(inputFilename, AdjListSub, &nodeCountSub))
         {
@@ -53,9 +43,6 @@ int main() {
 
             BuildEdgeList(AdjListMain, &eListMain, nodeCountMain);
             BuildEdgeList(AdjListSub, &eListSub, nodeCountSub);
-
-            printEdgeList(eListMain);
-            printEdgeList(eListSub);
 
             strcpy(outputFilename, graphNameMain);
             strcat(outputFilename, "-");

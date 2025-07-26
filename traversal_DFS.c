@@ -1,20 +1,24 @@
+/*  Programmer: Ponce
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "traversal_DFS.h"
 #include "stack.c"
 #include "main_helpers.c"
 
 
 /*  Visits a node, then traverses through its neighbours on a graph through DFS
-    @param AdjMatrix: the Adjacency Matrix representation of the graph
-    @param MainSt: the stack where the nodes in the sequence are added
-    @param isVisited: used as a checker for whether a given node has been visited or not 
-    @param startNode: the name of the start node
-    @returns the stack containing the DFS sequence
+    @param AdjMatrix the Adjacency Matrix representation of the graph
+    @param MainSt the stack where the nodes in the sequence are added
+    @param isVisited used as a checker for whether a given node has been visited or not 
+    @param startNode the name of the start node
+    @returns void
 */
-void traverseDFS(   AdjacencyMatrix AdjMatrix, 
-                    stack *mainSt, 
-                    int isVisited[], 
-                    int nodeIndex,
-                    Str8 sortedNames[])
+void traverseDFS(AdjacencyMatrix  AdjMatrix, 
+                 stack            *mainSt, 
+                 int              isVisited[], 
+                 int              nodeIndex,
+                 char             sortedNames[][9])
 {
     int i;
     for (i = 0; i < AdjMatrix.nodeCount; i++ )
@@ -33,9 +37,11 @@ void traverseDFS(   AdjacencyMatrix AdjMatrix,
 /*  Facilitates a Depth First Search on a graph given a start node.
     @param AdjMatrix: the Adjacency Matrix representation of the graph
     @param startNode: the name of the start node
-    @return the stack: containing the DFS sequence
+    @return the stack containing the DFS sequence
 */
-stack DFS(AdjacencyMatrix AdjMatrix, char startNode[], Str8 sortedNames[]){
+stack DFS(AdjacencyMatrix AdjMatrix, 
+          char            startNode[], 
+          char            sortedNames[][9]){
 
     int     isVisited[MAX_NODES], //checker for if the node was already visited
             i, 

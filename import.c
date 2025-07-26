@@ -1,3 +1,7 @@
+/*  Programmer: Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "import.h"
 
 /*  Checks if a given name already exists in an Adjacency List
@@ -25,7 +29,7 @@ int findOrAdd(char  *name,
     return (*count) - 1;
 }
 
-/*  Adds a neighbor to a linked list
+/*  Adds a neighbor to a linked list.
     @param node the address of the node where the address of the new node will be stored
     @param name the name of the new node
     @return void
@@ -92,7 +96,6 @@ int ReadInputFile(char  *fileName,
 
         fclose(fp);
         *nodeCount = actualCount;
-        printf("Import completed. Unique nodes: %d\n", *nodeCount); //to be removed
         return 1;
     }
     return 0;

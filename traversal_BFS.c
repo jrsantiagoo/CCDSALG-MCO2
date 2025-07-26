@@ -1,3 +1,7 @@
+/*  Programmer: Santiago
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "traversal_BFS.h"
 #include "queue.c"
 #include "main_helpers.c"
@@ -89,13 +93,13 @@ queue BFS(AdjacencyMatrix AdjMatrix,
         isVisited[i] = 0;
     
     //initialize needed queues
-    create(&mainQ);
-    create(&tempQ);
-    create(&finalQ);
+    createQueue(&mainQ);
+    createQueue(&tempQ);
+    createQueue(&finalQ);
 
     nameIdx = searchName(AdjMatrix.names, startNode, AdjMatrix.nodeCount);
     enqueue(&mainQ, nameIdx); //enqueue the start node
-    while(!isEmpty(mainQ))
+    while(!isQueueEmpty(mainQ))
     {        
         nameIdx = dequeue(&mainQ);
         if(!isVisited[nameIdx])
@@ -108,7 +112,7 @@ queue BFS(AdjacencyMatrix AdjMatrix,
             //sort temporary queue
             sortQueue(&tempQ, AdjMatrix.names);
             //enqueue sorted elements of temporary to the main queue
-            while(!isEmpty(tempQ))
+            while(!isQueueEmpty(tempQ))
                 enqueue(&mainQ, dequeue(&tempQ));
         }
     }

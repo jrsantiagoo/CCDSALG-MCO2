@@ -1,3 +1,7 @@
+/*  Programmer: Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "output_file2.h"
 
 /*  Writes the degree of each node to a file.

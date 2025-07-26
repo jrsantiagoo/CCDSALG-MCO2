@@ -1,3 +1,7 @@
+/*  Programmer: Santiago
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "output_file4.h"
 
 /*  Writes an Adjacency Matrix representation of a graph to a file.
@@ -25,7 +29,7 @@ void ProduceOutputFile4(char            outputFilename[],
         for(i = 0; i < AdjMatrix.nodeCount; i++)
         {   //write name on column
             fprintf(fp, "%-9s", AdjMatrix.names[i]);
-            //write adjcency to each node
+            //write adjacency to each node
             for(j = 0; j < AdjMatrix.nodeCount; j++)
                 fprintf(fp, "%-9d", AdjMatrix.matrix[i][j]);
 

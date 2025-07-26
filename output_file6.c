@@ -1,3 +1,7 @@
+/*  Programmer: Ponce
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "output_file6.h"
 #include "traversal_DFS.c"
 

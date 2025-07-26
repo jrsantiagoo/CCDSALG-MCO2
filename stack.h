@@ -2,11 +2,9 @@
 #define STACK_H
 #include "main.h"
 
-/*  The struct that represents a stack of points
-    on a Cartesian Plane.
-    @param points The array of points
+/*  The struct that represents a stack of nodes.
+    @param points The array of nodes
     @param top The index of the element at the top of the stack
-    @param nextToTop The index of the element second from the top of the stack
 */
 typedef struct 
 {

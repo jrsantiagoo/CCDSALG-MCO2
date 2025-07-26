@@ -1,3 +1,7 @@
+/*  Programmer: Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "output_file3.h"
 
 /*  Writes the Adjacency List representation of a given graph to a file.

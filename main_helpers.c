@@ -1,3 +1,7 @@
+/*  Programmer: Ponce, Santiago, Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #ifndef HELPERS_C
 #define HELPERS_C
 #include "main_helpers.h"
@@ -53,8 +57,8 @@ int searchName(char  names[][9],
     @param n the number of names
     @return void
 */
-void sortNames(Str8  sorted[], 
-               Str8  unsorted[], 
+void sortNames(char  sorted[][9], 
+               char  unsorted[][9], 
                int   n)
 {
     int   i,

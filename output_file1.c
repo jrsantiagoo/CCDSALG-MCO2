@@ -1,25 +1,34 @@
+/*  Programmer: Ponce
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "output_file1.h"
 #include "main_helpers.c"
 
 /*  Writes the vertices and edges of a given graph.
-    @param outputFilename: the name of the output file and extension
-    @param AdjList: the Adjacency List
-    @param AdjMatrix: Adjacency Matrix representation of the graph
-    @param count: the number of nodes
-    @param sortedNames: the sorted array of names
-    @param graphName: the name of the graph
+    @param outputFilename the name of the output file and extension
+    @param AdjList the Adjacency List
+    @param AdjMatrix Adjacency Matrix representation of the graph
+    @param count the number of nodes
+    @param sortedNames the sorted array of names
+    @param graphName the name of the graph
     @return void
 */
-void ProduceOutputFile1(char  outputFilename[], 
-                        Node  AdjList[], 
+void ProduceOutputFile1(char            outputFilename[], 
+                        Node            AdjList[], 
                         AdjacencyMatrix AdjMatrix,
-                        int   count,
-                        Str8 sortedNames[],
-                        Str20 graphName)
+                        int             count,
+                        char            sortedNames[][9],
+                        char            graphName[])
 {
     FILE    *fp;
-    int     i, j, nCount;
-    Str8    low, high, unsortedNeighbors[MAX_NODES], sortedNeighbors[MAX_NODES];
+    int     i, 
+            j, 
+            nCount;
+    Str8    low, 
+            high, 
+            unsortedNeighbors[MAX_NODES], 
+            sortedNeighbors[MAX_NODES];
 
     fp = fopen(outputFilename, "wt");
     if (fp != NULL) 

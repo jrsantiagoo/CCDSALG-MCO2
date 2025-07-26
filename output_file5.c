@@ -1,3 +1,7 @@
+/*  Programmer: Santiago
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "output_file5.h"
 #include "traversal_BFS.c"
 
@@ -17,7 +21,7 @@ void ProduceOutputFile5(char            outputFilename[],
     fp = fopen(outputFilename, "wt");
     if(fp != NULL)
     {
-        while(!isEmpty(BFSsequence))
+        while(!isQueueEmpty(BFSsequence))
             fprintf(fp, "%s ", AdjMatrix.names[dequeue(&BFSsequence)]);
         
         fclose(fp);

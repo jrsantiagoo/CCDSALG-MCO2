@@ -1,10 +1,14 @@
+/*  Programmer: Santiago
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "queue.h"
 
 /*  Initializes the values of an empty queue.
     @param Q the address of the queue to be created
     @param return void
 */
-void create(queue *Q)
+void createQueue(queue *Q)
 {
     Q->head = 0;
     Q->tail = 0;
@@ -15,7 +19,7 @@ void create(queue *Q)
     @param Q the queue to be checked
     @return 1 if the queue is full or 0 if otherwise
 */
-int isFull(queue Q)
+int isQueueFull(queue Q)
 {
     return Q.nodesCount >= MAX_NODES;
 }
@@ -24,7 +28,7 @@ int isFull(queue Q)
     @param Q the queue to be checked
     @return 1 if the queue is empty or 0 if otherwise
 */
-int isEmpty(queue Q)
+int isQueueEmpty(queue Q)
 {
     return Q.nodesCount <= 0;
 }
@@ -37,7 +41,7 @@ int isEmpty(queue Q)
 void enqueue(queue *Q, 
              int   x)
 {
-    if(!isFull(*Q))
+    if(!isQueueFull(*Q))
     {
         Q->nodes[Q->tail] = x;
         Q->nodesCount++;
@@ -46,8 +50,6 @@ void enqueue(queue *Q,
         else
             Q->tail = 0;
     }
-    else
-        printf("Overflow Error\n");
 }
 
 /*  Removes an element from the start of the queue.
@@ -57,7 +59,7 @@ void enqueue(queue *Q,
 int dequeue(queue *Q)
 {
     int temp = -1;
-    if(!isEmpty(*Q))
+    if(!isQueueEmpty(*Q))
     {
         temp = Q->nodes[Q->head];
         Q->nodesCount--;
@@ -66,8 +68,6 @@ int dequeue(queue *Q)
         else
             Q->head = 0;
     }
-    else
-        printf("Underflow Error\n");
     
     return temp;
 }

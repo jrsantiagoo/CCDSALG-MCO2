@@ -1,3 +1,7 @@
+/*  Programmer: Ponce, Santiago, Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "main.h"
 #include "import.c"
 #include "graph.c"
@@ -7,48 +11,6 @@
 #include "output_file4.c"
 #include "output_file5.c"
 #include "output_file6.c"
-
-//to be removed
-void printGraph(Node AdjList[], int count) {
-    int i;
-    for (i = 0; i < count; i++) 
-    {
-        printf("%s", AdjList[i].name);
-        Node *curr = AdjList[i].neighbors;
-        while (curr) 
-        {
-            printf(" -> %s", curr->name);
-            curr = curr->neighbors;
-        }
-        printf("\n");
-    }
-}
-
-//to be removed
-void printMatrix(AdjacencyMatrix AdjMatrix)
-{
-    int i, j;
-
-    printf("\nADJACENCY MATRIX:\n");
-    printf("Count: %d\n", AdjMatrix.nodeCount);
-
-    printf("%-9s", " ");
-    for(i = 0; i < AdjMatrix.nodeCount; i++)
-    {
-        printf("%-9s", AdjMatrix.names[i]);
-    }
-    printf("\n");
-
-    for(i = 0; i < AdjMatrix.nodeCount; i++)
-    {
-        printf("%-9s", AdjMatrix.names[i]);
-        for(j = 0; j < AdjMatrix.nodeCount; j++)
-        {
-            printf("%-9d", AdjMatrix.matrix[i][j]);
-        }
-        printf("\n");
-    }
-}
 
 int main() {
     Node            AdjList[MAX_NODES];
@@ -65,9 +27,7 @@ int main() {
 
     if(ReadInputFile(inputFilename, AdjList, &nodeCount))
     {  
-        printGraph(AdjList, nodeCount); // to be removed
         BuildMatrix(AdjList, &AdjMatrix, nodeCount);
-        printMatrix(AdjMatrix); // to be removed
         sortNames(sortedNames, AdjMatrix.names, nodeCount);
 
         getGraphName(inputFilename, graphName);

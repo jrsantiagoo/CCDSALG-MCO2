@@ -1,5 +1,8 @@
+/*  Programmer: Ponce
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "stack.h"
-#include <stdio.h>
 
 /*  Creates a stack and initializes
     its top value to -1
@@ -36,9 +39,7 @@ int isStackEmpty(stack *st)
 */
 void push(stack *st, int node)
 {
-    if (isStackFull(st))
-        printf("Overflow error\n");
-    else
+    if(!isStackFull(st))
     {
         st->top++;
         st->nodes[st->top] = node;
@@ -55,7 +56,6 @@ int pop(stack *st)
 
     if (isStackEmpty(st))
     {
-        printf("Underflow error\n");
         return temp;
     } 
     else 

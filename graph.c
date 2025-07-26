@@ -1,3 +1,7 @@
+/*  Programmer: Ponce, Santiago, Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "graph.h"
 #include "main_helpers.c"
 

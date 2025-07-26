@@ -16,9 +16,9 @@ typedef struct
         nodesCount;
 } queue;
 
-void create(queue *Q);
-int isFull(queue Q);
-int isEmpty(queue Q);
+void createQueue(queue *Q);
+int isQueueFull(queue Q);
+int isQueueEmpty(queue Q);
 void enqueue(queue *Q, int x);
 int dequeue(queue *Q);
 
