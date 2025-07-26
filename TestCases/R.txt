@@ -1,0 +1,21 @@
+20
+LaSalle henry HENRY Goks Andrew ANDREW SJ Miguel Connon Velasco CCPROG ccdsalg ccicomp CSMATH csmath MCO1 MCO2 GE NGE Binary -1
+henry MCO1 LaSalle HENRY -1
+HENRY LaSalle henry -1
+Goks LaSalle CCPROG ccdsalg ccicomp Miguel -1
+Andrew ANDREW LaSalle -1
+ANDREW Andrew LaSalle GE NGE -1
+SJ LaSalle Miguel -1
+Miguel Goks SJ LaSalle -1
+Connon ccdsalg LaSalle -1
+Velasco csmath CSMATH LaSalle -1
+CCPROG Goks LaSalle -1
+ccdsalg Connon CSMATH LaSalle Binary Goks -1
+ccicomp LaSalle Goks Binary -1
+CSMATH ccdsalg Velasco LaSalle -1
+csmath LaSalle Velasco -1
+MCO1  henry LaSalle MCO2 -1
+MCO2 MCO1 LaSalle NGE -1
+GE LaSalle ANDREW -1
+NGE LaSalle MCO2 ANDREW -1
+Binary LaSalle Connon ccicomp ccdsalg -1

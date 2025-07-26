@@ -1,0 +1,11 @@
+10
+Makati Pasay Manila -1
+Pasay Makati Quezon -1
+Malabon Manda Manila -1
+Navotas Manila Manda Quezon -1
+Manda Manila Malabon Navotas -1
+Manila Navotas Manda Makati Malabon Quezon -1
+Pasig -1
+Taguig -1
+SanJuan Quezon -1
+Quezon SanJuan Pasay Navotas Manila -1

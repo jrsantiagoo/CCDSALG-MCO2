@@ -1,0 +1,2 @@
+V(P)={Makati,Malabon,Manda,Manila,Navotas,Pasay,Pasig,Quezon,SanJuan,Taguig}
+E(P)={(Makati,Manila),(Makati,Pasay),(Malabon,Manda),(Malabon,Manila),(Manda,Manila),(Manda,Navotas),(Manila,Navotas),(Manila,Quezon),(Navotas,Quezon),(Pasay,Quezon),(Quezon,SanJuan)}

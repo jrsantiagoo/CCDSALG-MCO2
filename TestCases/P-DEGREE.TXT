@@ -1,0 +1,10 @@
+Makati   2
+Malabon  2
+Manda    3
+Manila   5
+Navotas  3
+Pasay    2
+Pasig    0
+Quezon   4
+SanJuan  1
+Taguig   0

@@ -1,0 +1,10 @@
+Makati->Pasay->Manila->\
+Pasay->Makati->Quezon->\
+Malabon->Manda->Manila->\
+Navotas->Manila->Manda->Quezon->\
+Manda->Manila->Malabon->Navotas->\
+Manila->Navotas->Manda->Makati->Malabon->Quezon->\
+Pasig->\
+Taguig->\
+SanJuan->Quezon->\
+Quezon->SanJuan->Pasay->Navotas->Manila->\

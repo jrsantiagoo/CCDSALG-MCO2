@@ -1,0 +1,11 @@
+         Makati   Pasay    Malabon  Navotas  Manda    Manila   Pasig    Taguig   SanJuan  Quezon   
+Makati   0        1        0        0        0        1        0        0        0        0        
+Pasay    1        0        0        0        0        0        0        0        0        1        
+Malabon  0        0        0        0        1        1        0        0        0        0        
+Navotas  0        0        0        0        1        1        0        0        0        1        
+Manda    0        0        1        1        0        1        0        0        0        0        
+Manila   1        0        1        1        1        0        0        0        0        1        
+Pasig    0        0        0        0        0        0        0        0        0        0        
+Taguig   0        0        0        0        0        0        0        0        0        0        
+SanJuan  0        0        0        0        0        0        0        0        0        1        
+Quezon   0        1        0        1        0        1        0        0        1        0        
