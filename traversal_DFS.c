@@ -10,15 +10,22 @@
     @param startNode: the name of the start node
     @returns the stack containing the DFS sequence
 */
-void traverseDFS(AdjacencyMatrix AdjMatrix, stack *mainSt, int isVisited[], int nodeIndex){
+void traverseDFS(   AdjacencyMatrix AdjMatrix, 
+                    stack *mainSt, 
+                    int isVisited[], 
+                    int nodeIndex,
+                    Str8 sortedNames[])
+{
     int i;
     for (i = 0; i < AdjMatrix.nodeCount; i++ )
     { 
-        if (AdjMatrix.matrix[nodeIndex][i] == 1 && isVisited[i] != 1 ) //checks each neighbor of a node if it has been visited
+        int neighborInd;
+        neighborInd = searchName(AdjMatrix.names, sortedNames[i], AdjMatrix.nodeCount);           //gets the neighbor in sorted names
+        if (AdjMatrix.matrix[nodeIndex][neighborInd] == 1 && isVisited[neighborInd] != 1 ) //checks each neighbor of a node if it has been visited
         {               
-            isVisited[i] = 1;
-            push(mainSt, i);
-            traverseDFS(AdjMatrix, mainSt, isVisited, i); //visits the node then traverses through its neighbors
+            isVisited[neighborInd] = 1;
+            push(mainSt, neighborInd);
+            traverseDFS(AdjMatrix, mainSt, isVisited, neighborInd, sortedNames); //visits the node then traverses through its neighbors
         }
     }
 }
@@ -28,7 +35,7 @@ void traverseDFS(AdjacencyMatrix AdjMatrix, stack *mainSt, int isVisited[], int 
     @param startNode: the name of the start node
     @return the stack: containing the DFS sequence
 */
-stack DFS(AdjacencyMatrix AdjMatrix, char startNode[]){
+stack DFS(AdjacencyMatrix AdjMatrix, char startNode[], Str8 sortedNames[]){
 
     int     isVisited[MAX_NODES], //checker for if the node was already visited
             i, 
@@ -47,9 +54,9 @@ stack DFS(AdjacencyMatrix AdjMatrix, char startNode[]){
     nameIdx = searchName(AdjMatrix.names, startNode, AdjMatrix.nodeCount);
     push(&mainSt, nameIdx);
     isVisited[nameIdx] = 1;
-    traverseDFS(AdjMatrix, &mainSt, isVisited, nameIdx); //traverses through the neighbors of the initial node
+    traverseDFS(AdjMatrix, &mainSt, isVisited, nameIdx, sortedNames); //traverses through the neighbors of the initial node
 
-    for(i = 0; i < AdjMatrix.nodeCount; i++){ //reverses order of stack basically for output
+    while(!isStackEmpty(&mainSt)){ //reverses order of stack basically for output
         push(&finalSt, pop(&mainSt));
     }
 
