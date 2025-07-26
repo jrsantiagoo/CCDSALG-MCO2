@@ -41,32 +41,36 @@ void ProduceOutputFile1(char            outputFilename[],
         }
         fprintf(fp, "%s}\n", sortedNames[count-1]);
         
-        //writes edges
-        fprintf(fp, "E(%s)={", graphName);
-        for (i = 0; i < count; i++) 
-        {   
-            nCount = 0;
-            strcpy(low, sortedNames[i]); //low is the current node being checked on
-            Node *curr = AdjList[searchName(AdjMatrix.names,low,count)].neighbors;
-            while (curr) 
+        if(hasEdges(AdjMatrix))
+        {   //writes edges
+            fprintf(fp, "E(%s)={", graphName);
+            for (i = 0; i < count; i++) 
             {   
-                strcpy(unsortedNeighbors[nCount], curr->name);
-                nCount++;
-                curr = curr->neighbors;
-            }
-            sortNames(sortedNeighbors,unsortedNeighbors,nCount);
-            for (j = 0; j < nCount; j++)
-            {
-                strcpy(high, sortedNeighbors[j]);
-                if (strcmp(low, high) < 0) //comparison makes sure that edges arent repeated, since they are sorted.
+                nCount = 0;
+                strcpy(low, sortedNames[i]); //low is the current node being checked on
+                Node *curr = AdjList[searchName(AdjMatrix.names,low,count)].neighbors;
+                while (curr) 
+                {   
+                    strcpy(unsortedNeighbors[nCount], curr->name);
+                    nCount++;
+                    curr = curr->neighbors;
+                }
+                sortNames(sortedNeighbors,unsortedNeighbors,nCount);
+                for (j = 0; j < nCount; j++)
                 {
-                    fprintf(fp, "(%s,%s)", low, high);
-                    fprintf(fp, ",");
+                    strcpy(high, sortedNeighbors[j]);
+                    if (strcmp(low, high) < 0) //comparison makes sure that edges arent repeated, since they are sorted.
+                    {
+                        fprintf(fp, "(%s,%s)", low, high);
+                        fprintf(fp, ",");
+                    }
                 }
             }
+            fseek(fp, -1, SEEK_CUR); //goes back a character to remove the last comma
+            fprintf(fp, "}");
         }
-        fseek(fp, -1, SEEK_CUR); //goes back a character to remove the last comma
-        fprintf(fp, "}");
+        else
+            fprintf(fp, "E(%s)={}", graphName);
         fclose(fp);
     }
 }

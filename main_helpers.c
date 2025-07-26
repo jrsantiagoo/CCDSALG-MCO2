@@ -88,4 +88,26 @@ void sortNames(char  sorted[][9],
         }
     }
 }
+
+/*  Checks if a graph has any edges.
+    @param AdjMatrix the adjacency matrix representation of a graph
+    @return 1 if the graph has edges, or 0 if not
+*/
+int hasEdges(AdjacencyMatrix AdjMatrix)
+{
+    int i,
+        j,
+        hasEdges = 0;
+
+    for(i = 0; i < AdjMatrix.nodeCount && !hasEdges; i++)
+    {
+        for(j = 0; j < AdjMatrix.nodeCount && !hasEdges; j++)
+        {
+            if(AdjMatrix.matrix[i][j] == 1)
+                hasEdges = 1;
+        }
+    }
+
+    return hasEdges;
+}
 #endif
