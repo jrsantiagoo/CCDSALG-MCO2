@@ -1,0 +1,10 @@
+Malabon +
+Manda +
+Manila +
+Navotas +
+Pasig +
+(Malabon,Manda) +
+(Malabon,Manila) +
+(Manila,Navotas) +
+(Navotas,Pasig) -
+O is not a subgraph of P.

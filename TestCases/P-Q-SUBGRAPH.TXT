@@ -1,0 +1,8 @@
+Malabon +
+Manda +
+Manila +
+Navotas +
+(Malabon,Manda) +
+(Malabon,Manila) +
+(Manila,Navotas) +
+Q is a subgraph of P.

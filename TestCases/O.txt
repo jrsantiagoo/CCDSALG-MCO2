@@ -1,0 +1,6 @@
+5
+Malabon Manda Manila -1
+Manda Malabon -1
+Manila Malabon Navotas -1
+Navotas Manila Pasig -1
+Pasig Navotas -1
